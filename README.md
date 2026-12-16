@@ -6,7 +6,7 @@
 
 Read [DevDocs](https://devdocs.io) documentation inside Neovim.
 
-Authors: DeepSeek-V4-Flash🧙‍♂️, scillidan🤡
+Authors: DeepSeek-V4-Flash🧙, scillidan🤡
 
 - Downloads official `.tar.gz` packages from `downloads.devdocs.io`, extracts locally
 - Fuzzy picker via [fzf-lua](https://github.com/ibhagwan/fzf-lua) (default) or [telescope.nvim](https://github.com/nvim-telescope/telescope.nvim)
