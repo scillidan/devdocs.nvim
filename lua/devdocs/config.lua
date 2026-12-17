@@ -38,11 +38,27 @@ function M.state_file()
   return M.data_dir() .. "/state.json"
 end
 
+local function default_search_dirs()
+  local dirs = { M.docs_dir() }
+  local env = vim.env.DEVDOCS_DOCS_DIR
+  if env and env ~= "" then
+    table.insert(dirs, vim.fn.expand(env))
+  end
+  return dirs
+end
+
 function M.setup(opts)
   M.opts = vim.tbl_deep_extend("force", M.opts, opts or {})
-  if type(M.opts.search_dirs) == "function" then
-    M.opts.search_dirs = M.opts.search_dirs()
+  local dirs = M.opts.search_dirs
+  if type(dirs) == "function" then
+    dirs = dirs()
   end
+  if type(dirs) ~= "table" or #dirs == 0 then
+    dirs = default_search_dirs()
+  end
+  M.opts.search_dirs = vim.tbl_filter(function(d)
+    return type(d) == "string" and d ~= ""
+  end, dirs)
 end
 
 return M

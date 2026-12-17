@@ -36,11 +36,12 @@ Authors: DeepSeek-V4-Flash🧙, scillidan🤡
       --   Windows: ~/AppData/Local/nvim-data/devdocs/docs
       ensure_installed = {}, -- e.g. { "html", "css", "javascript", "http" }
       -- The local/offline devdocs search paths, with multiple paths supported.
-      -- You can add a fallback dir when loading local/non-official docsets. Trying to download some docs (.html) from https://github.com/scillidan/file_devdocs/releases for testing.
-      search_dirs = {
-        vim.fn.stdpath("data") .. "/devdocs/docs",
-        -- vim.fn.expand(os.getenv("USERPROFILE") .. "/Documents/devdocs")
-      },
+      -- Defaults to the official docs dir plus $DEVDOCS_DOCS_DIR when set.
+      -- Trying to download some docs (.html) from https://github.com/scillidan/file_devdocs/releases for testing.
+      -- search_dirs = {
+      --   vim.fn.stdpath("data") .. "/devdocs/docs",
+      --   vim.fn.expand(os.getenv("USERPROFILE") .. "/Documents/devdocs"),
+      -- },
       browser = "", -- "reader" or { { "reader", "--image-mode", "none" }, { "links", "-dump" } }
       picker = "fzf", -- Or "telescope"
       highlights = {
